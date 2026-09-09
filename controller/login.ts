@@ -17,7 +17,10 @@ router.post("/", (req, res) => {
 
   const sql = "SELECT * FROM users WHERE email = ?";
   conn.query(sql, [email], async (err, rows) => {
-    if (err) return res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+    if (err) {
+      console.error("[Login] Database query error:", err);
+      return res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+    }
 
     if (rows.length === 0) {
       return res.status(401).json({ error: "อีเมลหรือรหัสผ่านไม่ถูกต้อง" });

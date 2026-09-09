@@ -32,7 +32,10 @@ router.post(
 
       const checkSql = "SELECT * FROM users WHERE email = ? OR username = ?";
       conn.query(checkSql, [user.email, user.username], async (err, rows) => {
-        if (err) return res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+        if (err) {
+          console.error("[Register] Database query error:", err);
+          return res.status(500).json({ error: "เกิดข้อผิดพลาดในระบบ" });
+        }
 
         if (rows.length > 0) {
           const existingUser = rows[0];
